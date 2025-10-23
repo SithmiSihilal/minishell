@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   echo.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: siellage <siellage@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/08 15:33:10 by siellage          #+#    #+#             */
+/*   Updated: 2025/10/10 10:52:27 by siellage         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+void	runecho(t_cmdlist *cmdnode)
+{
+	char	**path;
+	int		isn;
+
+	isn = 0;
+	path = &cmdnode->path[1];
+	if (*path && str_compare(*path, "-n"))
+	{
+		isn = 1;
+		path++;
+	}
+	while (*path)
+	{
+		if (*path)
+			write(cmdnode->outfile, *path, ft_strlen(*path));
+		if (*(++path))
+			write(cmdnode->outfile, " ", 1);
+	}
+	if (!isn)
+		write(cmdnode->outfile, "\n", 1);
+}
